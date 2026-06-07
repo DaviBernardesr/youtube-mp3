@@ -4,7 +4,6 @@
 
 set -euo pipefail
 
-# ── Dependências ──────────────────────────────────────────────────────────────
 for cmd in yt-dlp ffmpeg; do
   if ! command -v "$cmd" &>/dev/null; then
     echo "Erro: '$cmd' não encontrado. Instale com: brew install $cmd"
@@ -12,7 +11,6 @@ for cmd in yt-dlp ffmpeg; do
   fi
 done
 
-# ── Argumentos ────────────────────────────────────────────────────────────────
 if [[ $# -ge 1 ]]; then
   URL="$1"
 else
@@ -22,7 +20,6 @@ fi
 DEST="${2:-$HOME/Downloads/MP3}"
 mkdir -p "$DEST"
 
-# ── Download ──────────────────────────────────────────────────────────────────
 echo ""
 echo "Baixando: $URL"
 echo "Destino:  $DEST"
